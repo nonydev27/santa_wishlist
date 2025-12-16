@@ -1,0 +1,69 @@
+def naughty_or_nice_checker(data):
+    results = []
+    nice_list_count = 0
+    
+    NICE_LIST_THRESHOLD = 10 
+
+    print("\n--- 🎁 Naughty or Nice List Checker Results 🎁 ---")
+    
+    for name, deeds in data:
+      
+        if deeds >= NICE_LIST_THRESHOLD:
+            list_status = "Nice"
+            nice_list_count += 1
+        else:
+            list_status = "Naughty"
+      
+        output_line = f"{name}: {list_status}"
+        print(output_line)
+        results.append(output_line)
+
+    print("\n--- 🌟 Bonus Challenge Results 🌟 ---")
+ 
+    print(f"Santa approves {nice_list_count} helpers.")
+    
+    return results, nice_list_count
+
+
+def get_user_input():
+    """
+    Collects names and deed counts from the user to build the input list.
+    """
+    print("--- 📝 List Input Setup ---")
+    
+    while True:
+        try:
+            num_people = int(input("How many people are on the list to check? "))
+            if num_people <= 0:
+                print("Please enter a positive number.")
+                continue
+            break
+        except ValueError:
+            print("Invalid input. Please enter a whole number.")
+
+    user_input_data = []
+
+    for i in range(num_people):
+        print(f"\n--- Person {i + 1} of {num_people} ---")
+        
+      
+        name = input("Enter the person's name: ").strip()
+        
+      
+        while True:
+            try:
+                deeds = int(input(f"Enter the number of good deeds {name} did: "))
+                if deeds < 0:
+                    print("Deeds count cannot be negative. Please enter a valid number.")
+                    continue
+                break
+            except ValueError:
+                print("Invalid input. Please enter a whole number for deeds.")
+        
+        user_input_data.append((name, deeds))
+        
+    return user_input_data
+
+custom_input = get_user_input()
+
+naughty_or_nice_checker(custom_input)
